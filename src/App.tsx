@@ -4,6 +4,7 @@ import {
   Bot,
   Code2,
   Compass,
+  Eye,
   Lightbulb,
   MessageSquare,
   RotateCcw,
@@ -13,6 +14,8 @@ import {
 } from 'lucide-react';
 import { CodeLab } from './components/CodeLab';
 import { PracticePanel } from './components/PracticePanel';
+import { StudyWorkspace } from './components/StudyWorkspace';
+import { ThemePicker } from './components/ThemePicker';
 import { TraceVisualizer } from './components/TraceVisualizer';
 import type {
   ChatEntry,
@@ -65,7 +68,7 @@ const UNDERSTANDING_STYLES: Record<string, string> = {
 };
 
 export function App() {
-  const [activeTab, setActiveTab] = useState<'tutor' | 'codelab'>('tutor');
+  const [activeTab, setActiveTab] = useState<'study' | 'tutor' | 'codelab'>('study');
   const [token, setToken] = useState<string>('');
   const [runState, setRunState] = useState<RunState | null>(null);
   const [messages, setMessages] = useState<ChatEntry[]>([]);
@@ -206,8 +209,8 @@ export function App() {
   const showFallbackBanner = meta?.aiMode === 'fallback';
 
   return (
-    <div className="min-h-screen bg-slate-50 text-slate-900">
-      <header className="border-b border-slate-200 bg-white">
+    <div className="app-shell min-h-screen bg-slate-50 text-slate-900">
+      <header className="app-header border-b border-slate-200 bg-white">
         <div className="mx-auto flex max-w-6xl flex-wrap items-center justify-between gap-3 px-4 py-3.5 sm:px-6">
           <div className="flex items-center gap-2.5">
             <div className="flex h-9 w-9 items-center justify-center rounded-xl bg-indigo-600 text-white shadow-xs">
@@ -226,11 +229,21 @@ export function App() {
           <div className="flex items-center gap-2">
             <nav
               aria-label="Workspace mode"
-              className="inline-flex rounded-xl border border-slate-200 bg-slate-100 p-1 text-xs font-medium"
+              className="workspace-nav inline-flex rounded-xl border border-slate-200 bg-slate-100 p-1 text-xs font-medium"
             >
               <button
                 type="button"
+                onClick={() => setActiveTab('study')}
+                aria-pressed={activeTab === 'study'}
+                className={activeTab === 'study' ? 'inline-flex items-center gap-1.5 rounded-lg bg-white px-3 py-1.5 text-slate-900 shadow-xs transition' : 'inline-flex items-center gap-1.5 rounded-lg px-3 py-1.5 text-slate-600 transition hover:text-slate-900'}
+              >
+                <Eye className="h-3.5 w-3.5" />
+                Study Space
+              </button>
+              <button
+                type="button"
                 onClick={() => setActiveTab('tutor')}
+                aria-pressed={activeTab === 'tutor'}
                 className={`inline-flex items-center gap-1.5 rounded-lg px-3 py-1.5 transition ${
                   activeTab === 'tutor'
                     ? 'bg-white text-slate-900 shadow-xs'
@@ -243,6 +256,7 @@ export function App() {
               <button
                 type="button"
                 onClick={() => setActiveTab('codelab')}
+                aria-pressed={activeTab === 'codelab'}
                 className={`inline-flex items-center gap-1.5 rounded-lg px-3 py-1.5 transition ${
                   activeTab === 'codelab'
                     ? 'bg-white text-slate-900 shadow-xs'
@@ -253,6 +267,8 @@ export function App() {
                 Code Lab (Optional)
               </button>
             </nav>
+
+            <ThemePicker />
 
             {health && (
               <span
@@ -282,7 +298,9 @@ export function App() {
       </header>
 
       <main className="mx-auto max-w-6xl px-4 py-6 sm:px-6">
-        {activeTab === 'codelab' ? (
+        {activeTab === 'study' ? (
+          <StudyWorkspace onOpenTutor={() => setActiveTab('tutor')} />
+        ) : activeTab === 'codelab' ? (
           <CodeLab />
         ) : (
           <div className="grid gap-6 lg:grid-cols-12">
