@@ -145,20 +145,23 @@
   position: relative;
   isolation: isolate;
   min-height: 100vh;
-  background: var(--page-bg) !important;
+  background: transparent !important;
   color: var(--text-strong);
   transition: background-color 320ms ease, color 320ms ease;
 }
 
+.app-shell > * { position: relative; z-index: 1; }
 .app-shell::before,
-.app-shell::after { position: fixed; z-index: -1; pointer-events: none; content: ""; }
+.app-shell::after { position: fixed; z-index: 0; pointer-events: none; content: ""; }
 .app-shell::before {
   inset: -20%;
-  opacity: .74;
+  opacity: .94;
   background:
-    radial-gradient(ellipse at 18% 23%, color-mix(in srgb, var(--indigo-accent) 13%, transparent) 0 8%, transparent 34%),
-    radial-gradient(ellipse at 76% 30%, color-mix(in srgb, var(--sky-ink) 10%, transparent) 0 7%, transparent 31%),
-    radial-gradient(ellipse at 55% 80%, color-mix(in srgb, var(--indigo-accent) 9%, transparent) 0 9%, transparent 38%);
+    radial-gradient(ellipse at 18% 23%, color-mix(in srgb, var(--indigo-accent) 27%, transparent) 0 8%, transparent 34%),
+    radial-gradient(ellipse at 76% 30%, color-mix(in srgb, var(--sky-ink) 22%, transparent) 0 7%, transparent 31%),
+    radial-gradient(ellipse at 55% 80%, color-mix(in srgb, var(--indigo-accent) 18%, transparent) 0 9%, transparent 38%),
+    linear-gradient(30deg, transparent 49.7%, color-mix(in srgb, var(--indigo-accent) 7%, transparent) 49.9% 50.1%, transparent 50.3%) 0 0 / 76px 76px,
+    linear-gradient(150deg, transparent 49.7%, color-mix(in srgb, var(--sky-ink) 6%, transparent) 49.9% 50.1%, transparent 50.3%) 0 0 / 76px 76px;
   transform: perspective(1100px) rotateX(58deg) rotateZ(-8deg) scale(1.18);
   transform-origin: center;
   animation: ambient-plane-drift 28s ease-in-out infinite alternate;
@@ -170,7 +173,7 @@
   aspect-ratio: 1;
   border: 1px solid color-mix(in srgb, var(--indigo-accent) 18%, transparent);
   border-radius: 50%;
-  opacity: .15;
+  opacity: .38;
   background:
     radial-gradient(ellipse at center, transparent 47%, color-mix(in srgb, var(--indigo-accent) 34%, transparent) 48% 48.5%, transparent 49.5%),
     radial-gradient(circle at 31% 26%, rgb(255 255 255 / 86%) 0 1%, transparent 17%),
@@ -179,6 +182,12 @@
   box-shadow: inset -24px -20px 48px color-mix(in srgb, var(--indigo-accent) 29%, transparent), inset 12px 10px 32px rgb(255 255 255 / 55%), 0 30px 70px color-mix(in srgb, var(--indigo-accent) 18%, transparent);
   transform: perspective(800px) rotateX(24deg) rotateY(-24deg) rotateZ(-11deg);
   animation: ambient-orb-float 12s ease-in-out infinite alternate;
+}
+
+html[data-color-mode] .app-header.bg-white {
+  background-color: color-mix(in srgb, var(--surface) 80%, transparent) !important;
+  -webkit-backdrop-filter: blur(16px);
+  backdrop-filter: blur(16px);
 }
 
 html[data-color-mode] .bg-white { background-color: var(--surface) !important; }
@@ -434,6 +443,27 @@ html[data-color-mode] .text-orange-800 { color: var(--orange-ink) !important; }
 .micro-video-next { display: inline-flex; align-items: center; gap: 4px; margin-left: auto; border: 0; background: transparent; color: var(--indigo-accent); cursor: pointer; font: inherit; font-size: 9px; font-weight: 750; }
 .micro-video-next:disabled { opacity: .4; cursor: default; }
 .micro-video-confetti { position: absolute; top: 35px; right: 26%; color: var(--amber-accent); font-size: 13px; animation: confetti-pop 720ms cubic-bezier(.18,.89,.32,1.28) both; }
+.task-micro-video { margin-top: 12px; padding: 11px; border: 1px solid color-mix(in srgb, var(--indigo-edge) 76%, transparent); border-radius: 14px; background: color-mix(in srgb, var(--surface) 82%, transparent); box-shadow: 0 8px 20px color-mix(in srgb, var(--indigo-accent) 8%, transparent); }
+.task-video-heading { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin-bottom: 9px; }
+.task-video-heading h3 { margin: 4px 0 0; color: var(--text-strong); font-size: 11px; font-weight: 760; }
+.task-video-stage { position: relative; display: flex; min-height: 142px; align-items: center; overflow: hidden; padding: 12px; border: 1px solid color-mix(in srgb, var(--sky-edge) 60%, var(--indigo-edge)); border-radius: 12px; background: radial-gradient(ellipse at 88% 22%, color-mix(in srgb, var(--sky-edge) 62%, transparent), transparent 42%), linear-gradient(120deg, var(--indigo-softer), var(--surface-muted) 61%, var(--sky-soft)); isolation: isolate; }
+.task-video-stage::before { position: absolute; z-index: -1; inset: 0; background: linear-gradient(115deg, transparent 24%, rgb(255 255 255 / 36%) 47%, transparent 66%); content: ""; transform: translateX(-120%); animation: video-sheen 4.8s ease-in-out infinite; }
+.task-video-stage.task-scene-3 { background: radial-gradient(ellipse at 78% 16%, color-mix(in srgb, var(--emerald-edge) 62%, transparent), transparent 45%), linear-gradient(120deg, var(--indigo-softer), var(--surface-muted) 60%, var(--emerald-soft)); }
+.task-video-card { position: relative; z-index: 1; width: min(78%, 430px); min-height: 84px; padding: 11px 13px; border: 1px solid color-mix(in srgb, var(--surface) 74%, var(--indigo-edge)); border-radius: 12px; background: color-mix(in srgb, var(--surface) 90%, transparent); box-shadow: 0 10px 24px color-mix(in srgb, var(--indigo-accent) 12%, transparent), inset 0 1px rgb(255 255 255 / 65%); animation: task-card-arrive 360ms cubic-bezier(.2,.85,.2,1) both; }
+.task-video-card-label { color: var(--indigo-accent); font-size: 7px; font-weight: 850; letter-spacing: .11em; }
+.task-video-card-label i { color: var(--text-subtle); font-style: normal; }
+.task-video-card p { display: -webkit-box; margin: 7px 0 0; overflow: hidden; color: var(--text-body); font-size: 10px; font-weight: 650; line-height: 1.5; -webkit-box-orient: vertical; -webkit-line-clamp: 3; }
+.task-video-orb { position: absolute; top: 14px; right: 13%; width: 78px; aspect-ratio: 1; border: 1px solid color-mix(in srgb, var(--indigo-accent) 30%, transparent); border-radius: 50%; background: radial-gradient(circle at 30% 25%, rgb(255 255 255 / 92%), transparent 23%), radial-gradient(circle at 35% 36%, color-mix(in srgb, var(--sky-edge) 85%, transparent), transparent 50%), radial-gradient(circle at 70% 74%, color-mix(in srgb, var(--indigo-accent) 68%, transparent), color-mix(in srgb, var(--indigo-edge) 50%, transparent) 68%); box-shadow: inset -14px -10px 22px color-mix(in srgb, var(--indigo-accent) 25%, transparent), inset 8px 7px 18px rgb(255 255 255 / 42%), 0 12px 28px color-mix(in srgb, var(--indigo-accent) 20%, transparent); opacity: .82; transform: perspective(500px) rotateY(-24deg) rotateX(18deg); animation: task-orb-float 5s ease-in-out infinite alternate; }
+.task-video-orb::before { position: absolute; inset: 13px -10px; border: 1px solid color-mix(in srgb, var(--indigo-accent) 42%, transparent); border-radius: 50%; content: ""; transform: rotate(-27deg) rotateX(58deg); }
+.task-video-orb span,.task-video-orb i { position: absolute; width: 7px; height: 7px; border-radius: 50%; background: var(--amber-accent); box-shadow: 0 0 14px color-mix(in srgb, var(--amber-accent) 74%, transparent); }
+.task-video-orb span { top: 5px; right: 6px; }
+.task-video-orb i { bottom: 9px; left: 7px; width: 4px; height: 4px; background: var(--sky-ink); }
+.task-video-stage .study-buddy { position: absolute; right: 8px; bottom: 6px; z-index: 2; width: min(40%, 148px); margin: 0; gap: 2px; flex-direction: column; align-items: flex-end; }
+.task-video-stage .buddy-character { width: 34px; height: 34px; }
+.task-video-stage .buddy-message { max-width: 100%; padding: 5px 7px; font-size: 7px; text-align: center; }
+.task-video-stage .buddy-message::before { display: none; }
+.task-video-sparkles { position: absolute; right: 27%; top: 29%; z-index: 2; color: var(--amber-accent); font-size: 13px; animation: confetti-pop 720ms cubic-bezier(.18,.89,.32,1.28) both; }
+.task-video-progress { margin-top: 8px; }
 .simple-visual-heading { display: flex; align-items: flex-start; justify-content: space-between; gap: 14px; }
 .simple-visual-heading h2 { margin: 6px 0 4px; color: var(--text-strong); font-size: 15px; font-weight: 760; letter-spacing: -.025em; }
 .simple-visual-detail { min-height: 34px; max-width: 660px; margin: 0; color: var(--text-body); font-size: 11px; line-height: 1.6; animation: visual-step-enter 380ms ease both; }
@@ -539,6 +569,8 @@ html[data-color-mode] .text-orange-800 { color: var(--orange-ink) !important; }
 @keyframes buddy-dance { from { transform: translateY(0) rotate(-9deg) scale(.98); } to { transform: translateY(-5px) rotate(9deg) scale(1.04); } }
 @keyframes buddy-blink { 0%, 42%, 46%, 100% { transform: scaleY(1); } 44% { transform: scaleY(.12); } }
 @keyframes buddy-bubble-in { from { opacity: 0; transform: translateY(3px) scale(.96); } to { opacity: 1; transform: translateY(0) scale(1); } }
+@keyframes task-card-arrive { from { opacity: .35; transform: translateX(-10px) rotateY(8deg) scale(.97); } to { opacity: 1; transform: translateX(0) rotateY(0) scale(1); } }
+@keyframes task-orb-float { from { transform: perspective(500px) rotateY(-24deg) rotateX(18deg) translate3d(0, -3px, 0); } to { transform: perspective(500px) rotateY(18deg) rotateX(27deg) translate3d(-4px, 7px, 10px); } }
 @keyframes confetti-pop { from { opacity: 0; transform: translateY(14px) scale(.5) rotate(-20deg); } to { opacity: .8; transform: translateY(-2px) scale(1) rotate(8deg); } }
 
 @media (max-width: 1120px) {
@@ -563,7 +595,7 @@ html[data-color-mode] .text-orange-800 { color: var(--orange-ink) !important; }
 @media (max-width: 600px) {
   .display-mode-button { gap: 4px; padding-inline: 7px; font-size: 10px; }
   .display-mode-icon svg { width: 13px; height: 13px; }
-  .app-shell::after { top: 15vh; right: -55px; width: 185px; opacity: .1; }
+  .app-shell::after { top: 15vh; right: -55px; width: 185px; opacity: .3; }
   .progress-strip { grid-template-columns: 1fr; gap: 7px; }
   .progress-item { min-height: 53px; }
   .study-card { border-radius: 16px; }
@@ -586,6 +618,13 @@ html[data-color-mode] .text-orange-800 { color: var(--orange-ink) !important; }
   .micro-video-stage .buddy-character { width: 42px; height: 42px; }
   .buddy-message { padding: 6px 8px; font-size: 8px; }
   .micro-video-heading h2 { max-width: 240px; font-size: 12px; }
+  .task-micro-video { padding: 9px; }
+  .task-video-stage { min-height: 152px; padding: 9px; }
+  .task-video-card { width: 76%; min-height: 90px; padding: 9px; }
+  .task-video-card p { font-size: 9px; }
+  .task-video-orb { top: 18px; right: 8%; width: 62px; }
+  .task-video-stage .study-buddy { width: min(42%, 120px); right: 5px; bottom: 4px; }
+  .task-video-stage .buddy-character { width: 29px; height: 29px; }
 }
 
 @media (hover: none) {

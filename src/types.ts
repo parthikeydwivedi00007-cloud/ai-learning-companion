@@ -70,6 +70,7 @@ export interface ChatEntry {
   text: string;
   turnNumber?: number;
   aiMode?: TutorMeta['aiMode'];
+  lessonPrompt?: string;
 }
 
 export interface HealthInfo {

@@ -14,6 +14,7 @@ import {
 } from 'lucide-react';
 import { CodeLab } from './components/CodeLab';
 import { PracticePanel } from './components/PracticePanel';
+import { StudyBuddy, TaskLessonVideo } from './components/StudyAnimations';
 import { StudyWorkspace } from './components/StudyWorkspace';
 import { ThemePicker } from './components/ThemePicker';
 import { TraceVisualizer } from './components/TraceVisualizer';
@@ -151,6 +152,9 @@ export function App() {
     ]);
 
     const submittedMessage = input;
+    const lessonPrompt = action === 'show_solution'
+      ? 'Find 31 in the sorted list with Binary Search.'
+      : submittedMessage.trim() || 'Find 31 in the sorted list with Binary Search.';
     if (action === 'submit') {
       setInput('');
     }
@@ -189,6 +193,7 @@ export function App() {
           text: data.tutorResponse.message,
           turnNumber: data.runState.turnCount,
           aiMode: data.meta.aiMode,
+          lessonPrompt,
         },
       ]);
     } catch (err) {
@@ -416,6 +421,15 @@ export function App() {
                             )}
                         </div>
                         <p className="whitespace-pre-line">{m.text}</p>
+                        {!isLearner && m.lessonPrompt && (
+                          <TaskLessonVideo task={m.lessonPrompt} explanation={m.text} />
+                        )}
+                        {!isLearner && !m.lessonPrompt && (
+                          <StudyBuddy
+                            mood={m.action === 'summary' ? 'yay' : 'calm'}
+                            message={m.action === 'welcome' ? 'Ready when you are. Let’s make this easy.' : 'Small steps still count as progress.'}
+                          />
+                        )}
                       </div>
                     </div>
                   );
