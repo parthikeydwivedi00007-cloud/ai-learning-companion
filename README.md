@@ -1,5 +1,11 @@
 # Teach, Don't Tell — AI Binary Search Learning Companion
 
+## Live demo
+
+[Open the public study workspace](https://ai-learning-companion-rosy.vercel.app/)
+
+The **Study Space** adds five focused learning modes (Explain Simply, Step-by-Step, Active Recall, Flashcards, and Cheatsheet), an animated Binary Search explainer, local study history and streaks, saved notes, Markdown export, a print-friendly view, and animated Light, Dark, and Eye Care appearance modes. Its soft 3D background and responsive layout adapt across phones, tablets, laptops, and desktop screens. The original Guided Tutor and optional Code Lab remain available.
+
 An AI-powered Socratic learning companion built for **PromptWars**, designed to guide learners through tracing Binary Search on a sorted array (`[3, 8, 12, 17, 23, 31, 38, 42, 56]`, target `31`) rather than immediately handing out the answer.
 
 ---
