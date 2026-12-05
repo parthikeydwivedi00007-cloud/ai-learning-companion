@@ -152,9 +152,8 @@ export function App() {
     ]);
 
     const submittedMessage = input;
-    const lessonPrompt = action === 'show_solution'
-      ? 'Find 31 in the sorted list with Binary Search.'
-      : submittedMessage.trim() || 'Find 31 in the sorted list with Binary Search.';
+    const lessonPrompt = messages.find((entry) => entry.role === 'tutor' && entry.action === 'welcome')?.text
+      || 'Find 31 in the sorted list with Binary Search.';
     if (action === 'submit') {
       setInput('');
     }
