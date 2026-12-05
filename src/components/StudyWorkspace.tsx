@@ -23,6 +23,7 @@ import {
   Star,
   Target,
 } from 'lucide-react';
+import { MiniLessonVideo, StudyBuddy } from './StudyAnimations';
 import {
   getStudyStats,
   loadStudyState,
@@ -486,6 +487,7 @@ export function StudyWorkspace({ onOpenTutor }: StudyWorkspaceProps) {
               <div className={selectedChoice === question.answer ? 'quiz-feedback is-correct' : 'quiz-feedback is-wrong'}>
                 <strong>{selectedChoice === question.answer ? 'That’s right.' : 'Not quite—review the boundary rule.'}</strong>
                 <p>{question.why}</p>
+                {selectedChoice === question.answer && <StudyBuddy mood="yay" message="Three checks. Case closed." />}
                 {selectedChoice !== question.answer && (
                   <button type="button" className="text-action" onClick={() => setWhyOpen((open) => !open)}><CircleHelp size={14} />{whyOpen ? 'Hide explanation' : 'Explain why I missed this'}</button>
                 )}
@@ -524,6 +526,7 @@ export function StudyWorkspace({ onOpenTutor }: StudyWorkspaceProps) {
                 ) : (
                   <>
                     <p>{cardRated ? 'Nice recall. This rule is getting stronger.' : 'No problem. Read it once, then try saying it back.'}</p>
+                    {cardRated && <StudyBuddy mood="yay" message="Tiny brain gains. Nicely done." />}
                     {!cardRated && <p className="missed-explanation">{card.back}</p>}
                     <div className="flashcard-actions">
                       {!cardRated && <button type="button" className="text-action" onClick={() => setWhyOpen((open) => !open)}><CircleHelp size={14} />{whyOpen ? 'Hide explanation' : 'Explain why I missed this'}</button>}
@@ -542,6 +545,8 @@ export function StudyWorkspace({ onOpenTutor }: StudyWorkspaceProps) {
             <div className="card-topline"><span className="mode-kicker"><Sparkles size={14} /> {info.label.toUpperCase()}</span><span className="lesson-topic">BINARY SEARCH · 5 MIN</span></div>
             <p className="lesson-intro">{info.intro}</p>
             {mode === 'explain' && (
+              <>
+              <MiniLessonVideo />
               <section className="simple-visual" aria-labelledby="simple-visual-title">
                 <div className="simple-visual-heading">
                   <div>
@@ -578,6 +583,7 @@ export function StudyWorkspace({ onOpenTutor }: StudyWorkspaceProps) {
                 </div>
                 <p className="sr-only" aria-live="polite">{visualStep.title}. {visualStep.detail}</p>
               </section>
+              </>
             )}
             <div className="lesson-sections">
               {info.sections.map((section, index) => (
@@ -590,7 +596,7 @@ export function StudyWorkspace({ onOpenTutor }: StudyWorkspaceProps) {
             <div className="takeaway-card"><span><Star size={15} /> KEY TAKEAWAY</span><p>{info.takeaway}</p></div>
             <div className="quick-check-card">
               <div><span className="mode-kicker"><CircleHelp size={14} /> QUICK CHECK</span><p>{info.check}</p></div>
-              {quickAnswerOpen ? <div className="quick-answer"><strong>Answer</strong><p>{info.answer}</p></div> : <button type="button" className="text-action" onClick={() => setQuickAnswerOpen(true)}>Reveal answer <ChevronDown size={14} /></button>}
+              {quickAnswerOpen ? <div className="quick-answer"><strong>Answer</strong><p>{info.answer}</p>{mode === 'explain' && <StudyBuddy mood="calm" message="Sorted data did half the work for us." />}</div> : <button type="button" className="text-action" onClick={() => setQuickAnswerOpen(true)}>Reveal answer <ChevronDown size={14} /></button>}
             </div>
           </section>
         )}
